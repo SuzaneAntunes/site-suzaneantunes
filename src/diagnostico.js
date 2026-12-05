@@ -1,8 +1,8 @@
-// Função do Cloudflare Pages: POST /api/diagnostico
+// Rota POST /api/diagnostico do Worker (chamada por src/worker.js)
 // Recebe respostas + contato, calcula o resultado pelas regras, pede o texto do relatório à IA (Claude),
 // envia o lead para o Make (planilha + aviso por e-mail) e devolve o relatório para a página.
 //
-// Variáveis de ambiente (Cloudflare > Pages > Configurações > Variáveis e segredos):
+// Variáveis de ambiente (Cloudflare > Workers > site-suzaneantunes > Configurações > Variáveis e segredos):
 //   ANTHROPIC_API_KEY  (segredo, opcional, pago) chave da API da Anthropic.
 //   AI                 (vinculação Workers AI, opcional, grátis na cota diária) usada se não houver chave da Anthropic.
 //   Sem nenhuma das duas, usa o texto modelo (regras), sem custo.
@@ -10,7 +10,7 @@
 //   TURNSTILE_SECRET   (segredo)  chave secreta do Turnstile. Sem ela, a verificação anti-robô é pulada.
 
 import Anthropic from '@anthropic-ai/sdk';
-import { validar, calcular, relatorioModelo, rotulo, PERGUNTAS } from '../../public/js/diagnostico.mjs';
+import { validar, calcular, relatorioModelo, rotulo, PERGUNTAS } from '../public/js/diagnostico.mjs';
 
 const SISTEMA = `Você escreve relatórios curtos de autodiagnóstico para o site de Suzane Antunes, Arquiteta de Soluções Digitais. Ela encontra onde empresas perdem clientes, tempo e dinheiro e constrói a solução que resolve. A tecnologia assume o trabalho repetitivo, e a equipe fica com o que só gente faz.
 
@@ -162,8 +162,7 @@ async function enviaParaMake(env, lead) {
   }
 }
 
-export async function onRequestPost(context) {
-  const { request, env } = context;
+export async function handleDiagnostico(request, env, ctx) {
   let body;
   try {
     body = await request.json();
@@ -212,11 +211,9 @@ export async function onRequestPost(context) {
     origem: 'site onepage',
     consentimento: 'sim'
   };
-  context.waitUntil(enviaParaMake(env, lead));
+  ctx.waitUntil(enviaParaMake(env, lead));
 
   return json({ ok: true, relatorio, servico: calc.servico.nome, porta: calc.porta });
 }
 
-export async function onRequest() {
-  return json({ ok: false, erro: 'Use POST.' }, 405);
-}
+export const metodoNaoPermitido = () => json({ ok: false, erro: 'Use POST.' }, 405);
