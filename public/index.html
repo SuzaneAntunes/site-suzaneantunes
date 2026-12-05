@@ -420,8 +420,8 @@ section{overflow:hidden}
 @media (max-width:1040px){.cases-grid{grid-template-columns:1fr 1fr}.dep-grid,.rec-grid{grid-template-columns:1fr 1fr}.dep,.dep.grande{grid-column:auto}.dep.grande{grid-column:span 2}.rec-grid .dep:last-child{grid-column:span 2}}
 @media (max-width:880px){
   .hero{padding:104px 0 64px}
-  .hero .foto{order:-1;width:150px;justify-self:start}
-  .hero .foto .moldura{border-radius:75px 75px 20px 20px}
+  .hero .foto{order:-1;width:min(64%,250px);justify-self:center}
+  .hero .foto .moldura{border-radius:125px 125px 24px 24px}
   .hero .foto::before,.selo{display:none}
   .hero .wrap{gap:28px}
   .credenciais{display:grid;grid-template-columns:1fr 1fr;gap:10px;border:0;padding:0;margin-top:34px}
@@ -453,6 +453,7 @@ section{overflow:hidden}
 .cookies a{color:var(--laranja-soft)}
 .cookies div{display:flex;gap:10px}
 .cookies .btn{padding:10px 20px;font-size:14px}
+
 /* Autodiagnóstico */
 .diag{background:radial-gradient(900px 500px at 85% 0%,rgba(59,130,246,.14),transparent 60%),var(--azul)}
 .diag-topo{max-width:760px;margin-bottom:44px}
@@ -511,6 +512,19 @@ section{overflow:hidden}
   .diag-caixa{padding:30px 22px;border-radius:22px}
   .diag-opcoes,.diag-trava{grid-template-columns:1fr}
 }
+/* Autodiagnóstico em destaque (fundo laranja) */
+.diag{background:radial-gradient(900px 520px at 85% -10%,rgba(255,255,255,.22),transparent 60%),radial-gradient(700px 500px at 0% 110%,rgba(11,13,18,.18),transparent 60%),var(--laranja);color:var(--tinta)}
+.diag .label{color:var(--tinta)}
+.diag .label::before{background:var(--tinta)}
+.diag .h2{color:var(--tinta)}
+.diag .h2 em{color:var(--azul)}
+.diag .sub{color:var(--tinta);font-weight:500;opacity:.9}
+.diag-caixa{color:var(--branco);border-color:rgba(11,13,18,.5);box-shadow:0 40px 80px -30px rgba(11,13,18,.7),0 0 0 6px rgba(11,13,18,.12);background:linear-gradient(160deg,#14171E,#0B0D12)}
+/* menu do computador: cabe sem passar da borda */
+.topo .wrap{max-width:1280px}
+.menu{gap:24px}
+.social{gap:2px}
+@media (max-width:1280px) and (min-width:1101px){.social{display:none}}
 /* Relatório para salvar em PDF: só ele é impresso, em papel branco */
 #impresso{display:none}
 @page{size:A4;margin:14mm 16mm}
@@ -560,7 +574,7 @@ section{overflow:hidden}
         <li><a href="#metodo">Como trabalho</a></li>
         <li><a href="#depoimentos">Depoimentos</a></li>
         <li><a href="#trajetoria">Trajetória</a></li>
-        <li><a href="#perguntas">Perguntas</a></li>
+        <li><a href="#perguntas">FAQ</a></li>
         <li><a href="#contato">Contato</a></li>
       </ul>
     </nav>
@@ -631,7 +645,7 @@ section{overflow:hidden}
     <div class="diag-topo">
       <p class="label rv">Autodiagnóstico gratuito</p>
       <h2 class="h2 rv" id="h-diag">Descubra em 2 minutos onde sua empresa <em>perde mais.</em></h2>
-      <p class="sub rv">Seis perguntas rápidas. Você vê o resultado na hora e, se quiser, recebe o relatório completo com a estimativa de quanto isso custa e os primeiros passos para resolver.</p>
+      <p class="sub rv">Seis perguntas rápidas e o resultado na hora. Relatório completo, se você quiser.</p>
     </div>
 
     <div class="diag-caixa rv" id="diag-app" aria-live="polite">
@@ -884,7 +898,7 @@ section{overflow:hidden}
           <li><a href="#metodo">Como trabalho</a></li>
           <li><a href="#depoimentos">Depoimentos</a></li>
           <li><a href="#trajetoria">Trajetória</a></li>
-          <li><a href="#perguntas">Perguntas</a></li>
+          <li><a href="#perguntas">FAQ</a></li>
           <li><a href="#contato">Contato</a></li>
           <li><a href="privacidade.html">Política de privacidade</a></li>
         </ul>
