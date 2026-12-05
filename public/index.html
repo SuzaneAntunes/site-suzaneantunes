@@ -442,6 +442,14 @@ section{overflow:hidden}
   .numeros{grid-template-columns:1fr 1fr}
 }
 @media (prefers-reduced-motion:reduce){[data-px]{transform:none!important}}
+
+/* aviso de cookies */
+.cookies{position:fixed;left:16px;right:16px;bottom:16px;z-index:60;max-width:640px;margin:0 auto;background:rgba(20,23,30,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--azul-claro);border-radius:18px;padding:18px 20px;display:flex;flex-wrap:wrap;gap:14px 18px;align-items:center;justify-content:space-between;box-shadow:0 20px 50px -20px rgba(0,0,0,.8)}
+.cookies[hidden]{display:none}
+.cookies p{margin:0;font-size:14px;line-height:1.5;color:#CBD5E1;flex:1 1 280px}
+.cookies a{color:var(--laranja-soft)}
+.cookies div{display:flex;gap:10px}
+.cookies .btn{padding:10px 20px;font-size:14px}
 /* Autodiagnóstico */
 .diag{background:radial-gradient(900px 500px at 85% 0%,rgba(59,130,246,.14),transparent 60%),var(--azul)}
 .diag-topo{max-width:760px;margin-bottom:44px}
@@ -955,6 +963,25 @@ section{overflow:hidden}
     });
   }, {rootMargin:'-45% 0px -50% 0px'});
   d.querySelectorAll('main section[id]').forEach(function(s){ spy.observe(s); });
+})();
+</script>
+<div class="cookies" id="cookies" role="region" aria-label="Aviso de cookies" hidden>
+  <p>Uso o Google Analytics para entender, de forma agregada, o que interessa no site. Só ativo depois do seu aceite. <a href="privacidade.html" target="_blank">Política de privacidade</a>.</p>
+  <div><button type="button" class="btn ghost" id="ck-nao">Recusar</button><button type="button" class="btn" id="ck-sim">Aceitar</button></div>
+</div>
+<script>
+(function(){
+  var ID='G-R02D0HYQDW', K='sa-cookies', box=document.getElementById('cookies'), ls;
+  try{ ls=localStorage.getItem(K); }catch(e){ ls=null; }
+  function ligar(){
+    window.dataLayer=window.dataLayer||[]; window.gtag=function(){dataLayer.push(arguments)};
+    gtag('js',new Date()); gtag('config',ID,{anonymize_ip:true});
+    var g=document.createElement('script'); g.async=true; g.src='https://www.googletagmanager.com/gtag/js?id='+ID; document.head.appendChild(g);
+  }
+  function guardar(v){ try{ localStorage.setItem(K,v); }catch(e){} box.hidden=true; if(v==='sim') ligar(); }
+  if(ls==='sim') ligar(); else if(ls!=='nao') box.hidden=false;
+  document.getElementById('ck-sim').addEventListener('click',function(){guardar('sim')});
+  document.getElementById('ck-nao').addEventListener('click',function(){guardar('nao')});
 })();
 </script>
 <div id="impresso" aria-hidden="true"></div>
