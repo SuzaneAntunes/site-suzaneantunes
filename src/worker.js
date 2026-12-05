@@ -5,7 +5,8 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     // Endereço principal com www: o domínio sem www redireciona para ele (melhor para o Google).
-    if (url.hostname === 'suzaneantunes.com.br') {
+    // Só para páginas (GET/HEAD). A rota /api nunca é redirecionada, para não perder o POST do diagnóstico.
+    if (url.hostname === 'suzaneantunes.com.br' && !url.pathname.startsWith('/api/') && (request.method === 'GET' || request.method === 'HEAD')) {
       url.hostname = 'www.suzaneantunes.com.br';
       return Response.redirect(url.toString(), 301);
     }

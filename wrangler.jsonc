@@ -7,7 +7,8 @@
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
-    "run_worker_first": ["/api/*"],
+    // true: toda requisição passa pelo Worker (necessário para o redirecionamento para www)
+    "run_worker_first": true,
     "not_found_handling": "404-page"
   },
   // IA gratuita do Cloudflare (Workers AI), sem precisar configurar no painel
