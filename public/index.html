@@ -76,12 +76,12 @@
       "@type": "FAQPage",
       "mainEntity": [
         {"@type": "Question", "name": "Preciso ter equipe de TI?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Eu traduzo a necessidade do negócio em solução e cuido da implantação. Se você tem TI, trabalho junto com ela."}},
-        {"@type": "Question", "name": "O assistente vai substituir minha equipe?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Ele resolve o simples e repetitivo e passa para uma pessoa quem precisa de atenção ou está pronto para comprar. O cliente pode pedir para falar com gente a qualquer momento."}},
-        {"@type": "Question", "name": "E se o assistente não souber responder?", "acceptedAnswer": {"@type": "Answer", "text": "Ele usa só as informações da sua empresa. Quando não sabe, passa a conversa para você, e eu reviso as conversas todo mês."}},
+        {"@type": "Question", "name": "O assistente vai substituir minha equipe?", "acceptedAnswer": {"@type": "Answer", "text": "Quando bem treinado, o assistente assume boa parte do atendimento: tira dúvidas, fecha vendas e dá suporte pós-venda. Mesmo assim, recomendo sempre a supervisão de uma pessoa, que cuida dos casos delicados e mantém a qualidade. O cliente pode pedir para falar com gente a qualquer momento, e a sua equipe fica com o que só gente faz."}},
+        {"@type": "Question", "name": "E se o assistente não souber responder?", "acceptedAnswer": {"@type": "Answer", "text": "Ele usa só as informações da sua empresa. Quando não sabe, passa a conversa para uma pessoa da sua equipe e nada fica sem resposta. E eu reviso as conversas todo mês e aprimoro o treinamento do assistente, para que ele funcione de forma cada vez mais autônoma, seja em vendas ou em suporte."}},
         {"@type": "Question", "name": "Quanto tempo leva?", "acceptedAnswer": {"@type": "Answer", "text": "Um assistente fica pronto a partir de 7 dias úteis depois que você responde um questionário de cerca de 1 hora. O Diagnóstico de Processos leva de 2 a 3 semanas."}},
-        {"@type": "Question", "name": "Quanto custa?", "acceptedAnswer": {"@type": "Answer", "text": "Depende do tamanho da sua operação. Antes de falar de preço, faço quatro perguntas rápidas para indicar a opção certa, e não algo maior do que você precisa."}},
+        {"@type": "Question", "name": "Quanto custa?", "acceptedAnswer": {"@type": "Answer", "text": "Depende do tamanho da sua operação. Meu atendimento é personalizado: a solução exata para a sua dor, no momento em que a sua empresa está, nem a mais, nem a menos. Por isso, antes de falar de preço, faço quatro perguntas rápidas para indicar a opção certa."}},
         {"@type": "Question", "name": "Meus dados ficam seguros?", "acceptedAnswer": {"@type": "Answer", "text": "As contas de IA e de WhatsApp ficam no nome da sua empresa, e o contrato define as responsabilidades de cada parte pela LGPD."}},
-        {"@type": "Question", "name": "Você atende presencialmente?", "acceptedAnswer": {"@type": "Answer", "text": "Atendo 100% online, empresas de todo o Brasil."}},
+        {"@type": "Question", "name": "Você atende presencialmente?", "acceptedAnswer": {"@type": "Answer", "text": "Atendo online, para empresas de todo o Brasil, e é assim que a maioria dos projetos funciona muito bem. Em serviços premium, dependendo do tamanho do escopo, posso me deslocar na fase mais crítica do projeto, se você preferir ou solicitar, com os custos de deslocamento por sua conta."}},
         {"@type": "Question", "name": "Você trabalha sozinha?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Você fala direto com quem faz, e eu trago parceiros quando a execução pede."}}
       ]
     }
@@ -134,7 +134,8 @@ section{padding:112px 0;position:relative}
 .marca{font-family:var(--sans);font-weight:800;font-size:17px;line-height:1.02;letter-spacing:.02em;text-decoration:none;text-transform:uppercase}
 .marca span{display:block}
 .marca b{color:var(--laranja);font-weight:800}
-.marca img{height:40px;width:auto}
+.marca{flex:none}
+.marca img{height:46px;width:auto;max-width:none;aspect-ratio:321/97}
 footer .marca img{height:52px}
 .menu{display:flex;align-items:center;gap:30px;list-style:none;margin:0;padding:0}
 .menu a{white-space:nowrap;text-decoration:none;font-size:14.5px;font-weight:500;color:#CBD5E1;position:relative;padding:6px 0;transition:color .2s}
@@ -286,6 +287,7 @@ footer .base{margin-top:44px;padding-top:24px;border-top:1px solid var(--azul-cl
 
 /* ---------- responsivo ---------- */
 @media (max-width:1180px){.menu{gap:20px}.menu a{font-size:14px}}
+@media (max-width:1100px) and (min-width:881px){.topo .acoes .btn{display:none}.menu{gap:18px}}
 @media (max-width:1040px){
   .menu{gap:22px}
   .social{display:none}
@@ -590,7 +592,6 @@ section{overflow:hidden}
       </div>
       <ul class="credenciais rv" style="--d:.32s" aria-label="Credenciais">
         <li>Cerca de 15 anos em produto digital e operações</li>
-        <li>Marketplace da Enel X</li>
         <li>Mais de 500 lojistas</li>
         <li>MBA em IA para Negócios</li>
       </ul>
@@ -715,11 +716,11 @@ section{overflow:hidden}
       </article>
       <article class="servico rv" style="--d:.1s">
         <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg></span>
-        <p class="tag">Para empresas com volume e equipe</p>
+        <p class="tag">Para empresas de qualquer setor</p>
         <h3>Diagnóstico de Processos</h3>
         <p class="sub">Onde sua operação trava, quanto isso custa e o que resolver primeiro.</p>
         <p>Mapeamento de processos em 2 a 3 semanas, com os gargalos priorizados e um plano de 90 dias. Tecnologia só onde fizer sentido. Se você contratar a implementação em até 30 dias, o valor do diagnóstico vira crédito.</p>
-        <p class="quem"><b>Para quem:</b> empresas com volume e equipe, inclusive indústria, óleo e gás e energia em transformação digital.</p>
+        <p class="quem"><b>Para quem:</b> negócios de qualquer setor, do e-commerce e das vendas digitais às operações com mais volume e equipe, em que o processo trava o crescimento.</p>
         <a class="btn" data-wa="Olá, Suzane! Vim pelo seu site e quero saber do Diagnóstico de Processos." href="https://wa.me/5521982646932">Quero um diagnóstico <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </article>
     </div>
@@ -751,9 +752,9 @@ section{overflow:hidden}
     <p class="intro rv">Projetos reais de operação digital e o que clientes dizem de trabalhar comigo.</p>
 
     <div class="cases-grid">
-      <article class="case rv"><small>Enel X · 2022 a 2025</small><strong>Marketplace <i>do zero</i></strong><p>Do estudo de viabilidade à integração de marcas como Samsung, Electrolux e LG.</p></article>
-      <article class="case rv" style="--d:.08s"><small>AGF Import · 2019 a 2020</small><strong>R$ 2,1 <i>mi</i></strong><p>Black Friday em mais de sete marketplaces, mantendo reputação e prazos.</p></article>
-      <article class="case rv" style="--d:.16s"><small>ID Commerce · 2021 a 2025</small><strong>500<i>+</i> lojistas</strong><p>Projetos de e-commerce e integração, como parceira de implementação Nuvemshop.</p></article>
+      <article class="case rv"><small>Marketplace próprio</small><strong>Da ideia <i>à aprovação</i></strong><p>Estudo de viabilidade comercial e tecnológica, seleção do parceiro de desenvolvimento e integração de marcas, até a aprovação para implementação.</p></article>
+      <article class="case rv" style="--d:.08s"><small>Ecommerce e marketplaces</small><strong>R$ 2,1 <i>mi</i></strong><p>Participação em campanhas de Black Friday em mais de sete marketplaces, mantendo reputação e prazos das plataformas.</p></article>
+      <article class="case rv" style="--d:.16s"><small>Consultoria e implementação</small><strong>500<i>+</i> lojistas</strong><p>Lojas virtuais integradas a ERPs e CRMs, do levantamento das necessidades à entrega.</p></article>
     </div>
 
     <h3 class="dep-titulo rv">O que clientes dizem</h3>
@@ -761,11 +762,8 @@ section{overflow:hidden}
       <figure class="dep grande rv"><blockquote>A Suzane foi e está sendo atenciosa, prestativa, educada e super paciente durante todo o processo. Sempre disposta a ajudar, tirar dúvidas e explicar com clareza cada detalhe. Mostrou profissionalismo, eficiência e muito carinho em todo o atendimento.</blockquote><figcaption><span class="av" aria-hidden="true">VM</span><span><b>Viviane Ruiz Morais</b>Vivi's Style</span></figcaption></figure>
       <figure class="dep rv" style="--d:.08s"><blockquote>Suzane sempre prestou um apoio excelente. No pré e pós entrega da loja. Excelente profissional.</blockquote><figcaption><span class="av" aria-hidden="true">GM</span><span><b>Gustavo Menezes Barreto</b>Maavo</span></figcaption></figure>
       <figure class="dep rv"><blockquote>Diante de todas as minhas dificuldades, foi muito paciente, atenciosa, disponível, sempre me apresentando soluções frente às minhas limitações. Sei que fui uma cliente que deu muito trabalho, mas ela não desistiu de mim.</blockquote><figcaption><span class="av" aria-hidden="true">MM</span><span><b>Marcia Meola</b>Pedra Nativa Semijoias</span></figcaption></figure>
-      <figure class="dep grande rv" style="--d:.08s"><blockquote>O site ficou exatamente como eu imaginava: elegante, intuitivo e alinhado com a essência da nossa marca. Além disso, sua atenção aos detalhes, compromisso com os prazos e dedicação em cada etapa do processo foram realmente impressionantes.</blockquote><figcaption><span class="av" aria-hidden="true">CR</span><span><b>Carla Rodrigues</b>SenBons</span></figcaption></figure>
       <figure class="dep rv"><blockquote>A responsável pelo nosso atendimento foi uma excelente profissional, esclareceu todas as nossas dúvidas, deu sugestões, nos auxiliou em tudo.</blockquote><figcaption><span class="av" aria-hidden="true">A</span><span><b>Alessandra</b>Avodahmodacrista</span></figcaption></figure>
-      <figure class="dep rv" style="--d:.08s"><blockquote>Ótimo atendimento, prático e objetivo.</blockquote><figcaption><span class="av" aria-hidden="true">MG</span><span><b>Mônica Maria Costa Brito Gil</b>Arte Quatro</span></figcaption></figure>
     </div>
-    <p class="dep-nota rv">Depoimentos recebidos por mensagem de clientes dos projetos de e-commerce e sites que conduzi.</p>
   </div>
 </section>
 
@@ -790,7 +788,7 @@ section{overflow:hidden}
     <ol class="linha-tempo">
       <li class="exp rv">
         <p class="quando"><b>Enel X</b>2022 a 2025</p>
-        <div><h3>Especialista em Estruturação de Canais Digitais</h3><p class="cl">Viabilizei o marketplace próprio da empresa, do estudo de viabilidade à seleção do parceiro de desenvolvimento e à integração de marcas como Samsung, Electrolux e LG. Fui o ponto focal entre o canal digital e o time global de TI.</p><button type="button" class="mais-btn" aria-expanded="false">Ler mais</button></div>
+        <div><h3>Especialista em Estruturação de Canais Digitais</h3><p class="cl">Conduzi a viabilização de um marketplace próprio, do estudo de viabilidade à seleção do parceiro de desenvolvimento e à integração de marcas como Samsung, Electrolux e LG, até a aprovação para implementação. Fui o ponto focal entre o canal digital e o time global de TI.</p><button type="button" class="mais-btn" aria-expanded="false">Ler mais</button></div>
       </li>
       <li class="exp rv">
         <p class="quando"><b>ID Commerce</b>2021 a 2025</p>
@@ -808,12 +806,12 @@ section{overflow:hidden}
 
     <div class="extras">
       <div class="extra rv">
-        <h3>Ferramentas do dia a dia</h3>
-        <ul class="chips"><li>Make</li><li>n8n</li><li>OpenAI API</li><li>Lovable</li><li>Salesforce</li><li>Jira</li><li>ClickUp</li><li>Asana</li><li>Nuvemshop</li></ul>
+        <h3>Áreas em que atuo</h3>
+        <ul class="chips"><li>Inteligência artificial</li><li>Automação de processos</li><li>Mapeamento de processos</li><li>Gestão de projetos</li><li>E-commerce</li><li>Marketplaces</li><li>Integração de sistemas</li><li>Dashboards e relatórios</li></ul>
       </div>
       <div class="extra rv" style="--d:.08s">
         <h3>Formação</h3>
-        <p>MBA em IA para Negócios (Faculdade Exame, 2025), bacharelado em Design Gráfico (Estácio), Empretec, gestão de projetos pelo PMI e Lean Seis Sigma White Belt.</p>
+        <p>MBA em IA para Negócios (Faculdade Exame), bacharelado em Design Gráfico (Estácio), Project Management: Predictive (PMI), Lean Six Sigma White Belt, Business Intelligence, Marketing Digital e Ecommerce e Empretec (Sebrae).</p>
       </div>
     </div>
 
@@ -830,12 +828,12 @@ section{overflow:hidden}
     </div>
     <div class="rv">
       <details><summary>Preciso ter equipe de TI?<span class="mais" aria-hidden="true"></span></summary><div class="resp"><p>Não. Eu traduzo a necessidade do negócio em solução e cuido da implantação. Se você tem TI, trabalho junto com ela.</p></div></details>
-      <details><summary>O assistente vai substituir minha equipe?<span class="mais" aria-hidden="true"></span></summary><div class="resp"><p>Não. Ele resolve o simples e repetitivo e passa para uma pessoa quem precisa de atenção ou está pronto para comprar. O cliente pode pedir para falar com gente a qualquer momento.</p></div></details>
-      <details><summary>E se o assistente não souber responder?<span class="mais" aria-hidden="true"></span></summary><div class="resp"><p>Ele usa só as informações da sua empresa. Quando não sabe, passa a conversa para você, e eu reviso as conversas todo mês.</p></div></details>
+      <details><summary>O assistente vai substituir minha equipe?<span class="mais" aria-hidden="true"></span></summary><div class="resp"><p>Quando bem treinado, o assistente assume boa parte do atendimento: tira dúvidas, fecha vendas e dá suporte pós-venda. Mesmo assim, recomendo sempre a supervisão de uma pessoa, que cuida dos casos delicados e mantém a qualidade. O cliente pode pedir para falar com gente a qualquer momento, e a sua equipe fica com o que só gente faz.</p></div></details>
+      <details><summary>E se o assistente não souber responder?<span class="mais" aria-hidden="true"></span></summary><div class="resp"><p>Ele usa só as informações da sua empresa. Quando não sabe, passa a conversa para uma pessoa da sua equipe e nada fica sem resposta. E eu reviso as conversas todo mês e aprimoro o treinamento do assistente, para que ele funcione de forma cada vez mais autônoma, seja em vendas ou em suporte.</p></div></details>
       <details><summary>Quanto tempo leva?<span class="mais" aria-hidden="true"></span></summary><div class="resp"><p>Um assistente fica pronto a partir de 7 dias úteis depois que você responde um questionário de cerca de 1 hora. O Diagnóstico de Processos leva de 2 a 3 semanas.</p></div></details>
-      <details><summary>Quanto custa?<span class="mais" aria-hidden="true"></span></summary><div class="resp"><p>Depende do tamanho da sua operação. Antes de falar de preço, faço quatro perguntas rápidas para indicar a opção certa, e não algo maior do que você precisa.</p></div></details>
+      <details><summary>Quanto custa?<span class="mais" aria-hidden="true"></span></summary><div class="resp"><p>Depende do tamanho da sua operação. Meu atendimento é personalizado: a solução exata para a sua dor, no momento em que a sua empresa está, nem a mais, nem a menos. Por isso, antes de falar de preço, faço quatro perguntas rápidas para indicar a opção certa.</p></div></details>
       <details><summary>Meus dados ficam seguros?<span class="mais" aria-hidden="true"></span></summary><div class="resp"><p>As contas de IA e de WhatsApp ficam no nome da sua empresa, e o contrato define as responsabilidades de cada parte pela LGPD.</p></div></details>
-      <details><summary>Você atende presencialmente?<span class="mais" aria-hidden="true"></span></summary><div class="resp"><p>Atendo 100% online, empresas de todo o Brasil.</p></div></details>
+      <details><summary>Você atende presencialmente?<span class="mais" aria-hidden="true"></span></summary><div class="resp"><p>Atendo online, para empresas de todo o Brasil, e é assim que a maioria dos projetos funciona muito bem. Em serviços premium, dependendo do tamanho do escopo, posso me deslocar na fase mais crítica do projeto, se você preferir ou solicitar, com os custos de deslocamento por sua conta.</p></div></details>
       <details><summary>Você trabalha sozinha?<span class="mais" aria-hidden="true"></span></summary><div class="resp"><p>Sim. Você fala direto com quem faz, e eu trago parceiros quando a execução pede.</p></div></details>
     </div>
   </div>
