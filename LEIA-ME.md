@@ -24,14 +24,18 @@ Estado em 05/12/2026: **nada publicado**. Domínio e e-mail (MX no Hostinger) in
 2. Cloudflare > Workers e Pages > Criar > Pages > Conectar ao Git > escolher o repositório.
 3. Configuração do build: Framework "Nenhum"; Comando de build `npm install`; Pasta de saída `public`.
 4. Variáveis e segredos (Configurações > Variáveis), tipo Segredo:
-   - `ANTHROPIC_API_KEY` chave criada por Suzane em console.anthropic.com (Claude não manuseia chaves)
    - `MAKE_WEBHOOK_URL` endereço do webhook "Site - Autodiagnóstico (leads)" no Make
+   - `ANTHROPIC_API_KEY` (opcional, pago) só se um dia quiser o texto escrito pelo Claude
+5. IA gratuita (opcional): Configurações > Vinculações (Bindings) > Adicionar > Workers AI, nome da variável `AI`. Usa a cota diária grátis do Cloudflare. Sem ela, o relatório sai pelo texto modelo (regras), também sem custo.
    - `TURNSTILE_SECRET` (opcional, recomendado) chave secreta do Turnstile; a chave pública vai em `data-sitekey` no `index.html`
-5. Testar em `*.pages.dev` (fica fora do Google pelo `_headers`).
-6. Domínio próprio só com ok da Suzane, sem mexer nos registros de e-mail (MX, SPF, DKIM).
+6. Testar em `*.pages.dev` (fica fora do Google pelo `_headers`).
+7. Domínio próprio só com ok da Suzane, sem mexer nos registros de e-mail (MX, SPF, DKIM).
 
-## IA
-- Modelo `claude-opus-5-5`, esforço baixo, com fallback automático. Custo estimado por relatório: alguns centavos de dólar (cerca de 1,5 mil tokens de entrada e até 2 mil de saída). Confirmar no painel da Anthropic após os primeiros leads e definir um limite de gasto mensal lá.
+## IA (ordem de uso)
+1. Claude (`claude-opus-5-5`), só se existir `ANTHROPIC_API_KEY`. Pago à parte da assinatura do Claude: alguns centavos de dólar por relatório.
+2. Workers AI do Cloudflare (Llama 3.3 70B), se existir a vinculação `AI`. Grátis dentro da cota diária.
+3. Texto modelo pelas regras, sem custo. Sempre funciona.
+Decisão de 05/12/2026: começar sem custo (opções 2 e 3).
 
 ## Pendências
 - Política de privacidade: revisão jurídica e dados do controlador.
