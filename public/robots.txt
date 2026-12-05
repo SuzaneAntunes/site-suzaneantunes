@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /privacidade.html
+
+Sitemap: https://www.suzaneantunes.com.br/sitemap.xml
