@@ -377,16 +377,48 @@ footer .base{margin-top:44px;padding-top:24px;border-top:1px solid var(--azul-cl
 .diag-texto h4:first-child{margin-top:4px}
 .diag-texto p,.diag-texto li{color:#E2E8F0;font-size:17px}
 .diag-texto ul{padding-left:22px;margin:0 0 12px}
+.diag-texto strong{color:var(--laranja-soft)}
+.diag-numeros{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:4px 0 22px}
+.diag-numeros div{background:rgba(254,86,34,.1);border:1px solid rgba(254,86,34,.35);border-radius:14px;padding:14px 16px}
+.diag-numeros small{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#CBD5E1}
+.diag-numeros b{display:block;white-space:nowrap;font-family:var(--serif);font-size:26px;line-height:1.15;color:#fff;margin-top:4px}
+.diag-numeros .nota{grid-column:1/-1;background:none;border:0;padding:0;font-size:13px;color:#94A3B8}
 #diag-relatorio .btns{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px}
 @media (max-width:880px){
   .diag-caixa{padding:30px 22px;border-radius:22px}
   .diag-opcoes,.diag-trava{grid-template-columns:1fr}
 }
+/* Relatório para salvar em PDF: só ele é impresso, em papel branco */
+#impresso{display:none}
+@page{size:A4;margin:14mm 16mm}
 @media print{
-  body *{visibility:hidden}
-  #diag-relatorio,#diag-relatorio *{visibility:visible;color:#0F172A!important}
-  #diag-relatorio{position:absolute;left:0;top:0;width:100%}
-  #diag-relatorio .btns{display:none}
+  html,body{background:#fff!important;color:#0F172A!important}
+  body>*:not(#impresso){display:none!important}
+  #impresso{display:block!important;font-family:Arial,Helvetica,sans-serif;font-size:11.5pt;line-height:1.55;color:#0F172A;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #impresso a{color:inherit;text-decoration:none}
+  .imp-topo{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #FE5622;padding-bottom:10px}
+  .imp-topo img{height:40px;width:auto}
+  .imp-topo span{font-size:9pt;color:#64748B;text-align:right}
+  .imp-tag{margin:18px 0 2px;font-size:9pt;letter-spacing:.14em;text-transform:uppercase;color:#C2410C;font-weight:700}
+  .imp-titulo{font-family:Georgia,serif;font-size:22pt;line-height:1.2;margin:0 0 4px}
+  .imp-para{color:#475569;margin:0 0 14px}
+  .imp-numeros{display:flex;gap:8px;margin:0 0 6px;break-inside:avoid}
+  .imp-numeros div{flex:1;background:#FFF4EF;border-left:4px solid #FE5622;padding:8px 12px}
+  .imp-numeros small{display:block;font-size:8pt;letter-spacing:.08em;text-transform:uppercase;color:#64748B}
+  .imp-numeros b{display:block;font-size:16pt;color:#0F172A}
+  .imp-nota{font-size:8.5pt;color:#64748B;margin:0 0 6px}
+  .imp-texto h4{font-family:Georgia,serif;font-size:14pt;margin:14px 0 4px;break-after:avoid}
+  .imp-texto p{margin:0 0 6px}
+  .imp-texto ul{margin:0 0 6px;padding-left:18px}
+  .imp-texto strong{color:#C2410C}
+  .imp-cta{margin-top:16px;background:#0F172A;color:#fff;border-radius:10px;padding:14px 18px;break-inside:avoid}
+  .imp-cta p{margin:0 0 10px;color:#E2E8F0}
+  .imp-cta strong{color:#fff;font-size:13pt}
+  .imp-botoes{display:flex;gap:10px;flex-wrap:wrap}
+  .imp-botoes a{display:inline-block;background:#FE5622;color:#0F172A!important;font-weight:700;border-radius:999px;padding:8px 16px}
+  .imp-botoes a.sec{background:#fff}
+  .imp-rodape{margin-top:12px;font-size:8.5pt;color:#64748B;display:flex;justify-content:space-between}
+}
 }
 </style>
 </head>
@@ -530,6 +562,7 @@ footer .base{margin-top:44px;padding-top:24px;border-top:1px solid var(--azul-cl
       <!-- Etapa: relatório -->
       <div class="diag-etapa" id="diag-relatorio" hidden>
         <p class="diag-tag">Relatório do seu autodiagnóstico</p>
+        <div class="diag-numeros" id="diag-numeros"></div>
         <div class="diag-texto" id="diag-texto"></div>
         <div class="btns">
           <a class="btn" id="diag-wa" href="https://wa.me/5521982646932" target="_blank" rel="noopener">Conversar sobre o meu resultado</a>
@@ -758,6 +791,7 @@ footer .base{margin-top:44px;padding-top:24px;border-top:1px solid var(--azul-cl
   d.querySelectorAll('main section[id]').forEach(function(s){ spy.observe(s); });
 })();
 </script>
+<div id="impresso" aria-hidden="true"></div>
 <script type="module" src="js/diagnostico-ui.mjs"></script>
 <!-- Assistente de chat (GPT Maker) -->
 <script async src="https://app.gptmaker.ai/widget/3FD2F65AC726405F755E3207036F9DF0/float.js"></script>

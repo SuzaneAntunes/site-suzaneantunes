@@ -10,19 +10,21 @@
 //   TURNSTILE_SECRET   (segredo)  chave secreta do Turnstile. Sem ela, a verificação anti-robô é pulada.
 
 import Anthropic from '@anthropic-ai/sdk';
-import { validar, calcular, relatorioModelo, rotulo, PERGUNTAS } from '../public/js/diagnostico.mjs';
+import { validar, calcular, relatorioModelo, rotulo, PERGUNTAS, PASSOS } from '../public/js/diagnostico.mjs';
 
 const SISTEMA = `Você escreve relatórios curtos de autodiagnóstico para o site de Suzane Antunes, Arquiteta de Soluções Digitais. Ela encontra onde empresas perdem clientes, tempo e dinheiro e constrói a solução que resolve. A tecnologia assume o trabalho repetitivo, e a equipe fica com o que só gente faz.
 
 Você recebe as respostas de um visitante e um resultado já calculado por regras (área de maior perda, urgência, serviço indicado e, às vezes, uma simulação de perda em reais). Escreva o relatório a partir disso.
 
 Regras:
-- Português do Brasil, tom direto, humano e respeitoso. Fale com a pessoa pelo primeiro nome.
+- Escreva como a própria Suzane, em primeira pessoa ("eu", "posso", "me chame"). Português do Brasil, tom direto, humano e respeitoso. Fale com a pessoa pelo primeiro nome.
+- Seja concreto: cite as respostas da pessoa (quantas conversas por dia, quanto tempo demora a resposta, quem responde). Nada de frases genéricas como "identificar oportunidades de melhoria".
 - Use apenas os números que vierem no resultado calculado. Não invente estatísticas, médias de mercado, casos ou porcentagens.
-- Se houver simulação de perda, apresente como simulação com premissa conservadora, nunca como promessa.
+- Se houver simulação de perda, explique a conta em uma frase (conversas por mês, premissa, clientes perdidos) e destaque os valores em negrito com dois asteriscos, assim: **R$ 3.000 por mês** e **R$ 36.000 por ano**. Apresente como simulação com premissa conservadora, nunca como promessa.
+- Em "Primeiros passos", use os passos de primeiros_passos, com as mesmas ideias, ajustando as palavras ao caso da pessoa.
 - Não prometa resultados. Não sugira demitir pessoas.
 - Venda a solução do problema, não a tecnologia. Se citar IA, diga que o assistente passa a conversa para uma pessoa da equipe quando precisa.
-- Não use travessão (—) nem emojis.
+- Não use travessão (—) nem emojis. Não use outros títulos além dos quatro abaixo.
 - Não mencione preços.
 - Indique exatamente o serviço que veio no resultado calculado.
 - Entre 180 e 260 palavras.
@@ -74,7 +76,8 @@ function montaEntrada(nome, respostas, calc) {
             perda_por_ano: calc.estimativa.valorAnoTexto
           }
         : 'não calculada: a pessoa preferiu não informar o valor do cliente'
-    }
+    },
+    primeiros_passos: PASSOS[calc.porta]
   };
 }
 
@@ -135,12 +138,25 @@ async function escreveComIA(env, nome, respostas, calc) {
 
 const esc = t => t.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
+// Quadro com os números em destaque, no topo do e-mail.
+function quadroHtml(calc) {
+  const celula = (rotulo, valor) =>
+    '<td style="padding:14px 16px;background:#FFF4EF;border-left:4px solid #FE5622;vertical-align:top">' +
+    '<div style="font-size:12px;color:#64748B;text-transform:uppercase;letter-spacing:1px">' + rotulo + '</div>' +
+    '<div style="font-size:22px;font-weight:bold;color:#0F172A;margin-top:4px">' + esc(String(valor)) + '</div></td>';
+  const e = calc.estimativa;
+  const cels = e
+    ? [celula('Perda estimada por mês', e.valorMesTexto), celula('Por ano', e.valorAnoTexto), celula('Clientes por mês', e.clientesMes)]
+    : [celula('Maior perda', calc.area), celula('Urgência', calc.urgencia)];
+  return '<table role="presentation" cellspacing="6" cellpadding="0" style="width:100%;margin:16px 0"><tr>' + cels.join('') + '</tr></table>';
+}
+
 // Versão em HTML simples do relatório, para o e-mail enviado pelo Make.
-function relatorioHtml(texto) {
-  const out = [];
+function relatorioHtml(texto, calc) {
+  const out = [quadroHtml(calc)];
   let lista = false;
   texto.split('\n').map(l => l.trim()).filter(Boolean).forEach(l => {
-    const t = esc(l).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+    const t = esc(l).replace(/\*\*(.+?)\*\*/g, '<strong style="color:#C2410C">$1</strong>');
     if (l.startsWith('- ')) { if (!lista) { out.push('<ul>'); lista = true; } out.push('<li>' + t.slice(2) + '</li>'); return; }
     if (lista) { out.push('</ul>'); lista = false; }
     out.push(l.startsWith('## ') ? '<h3 style="color:#0F172A;margin:24px 0 8px">' + t.slice(3) + '</h3>' : '<p>' + t + '</p>');
@@ -150,13 +166,14 @@ function relatorioHtml(texto) {
 }
 
 async function enviaParaMake(env, lead) {
-  if (!env.MAKE_WEBHOOK_URL) return;
+  if (!env.MAKE_WEBHOOK_URL) { console.log('MAKE_WEBHOOK_URL não configurada'); return; }
   try {
-    await fetch(env.MAKE_WEBHOOK_URL, {
+    const r = await fetch(env.MAKE_WEBHOOK_URL.trim(), {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify(lead)
     });
+    console.log('Make respondeu:', r.status);
   } catch (e) {
     console.log('Falha ao enviar ao Make:', e && e.message);
   }
@@ -206,7 +223,7 @@ export async function handleDiagnostico(request, env, ctx) {
     ...Object.fromEntries(PERGUNTAS.map(p => ['resp_' + p.id, rotulo(p.id, respostas[p.id])])),
     gerado_por: textoIA ? textoIA.origem : 'modelo',
     relatorio,
-    relatorio_html: relatorioHtml(relatorio),
+    relatorio_html: relatorioHtml(relatorio, calc),
     whatsapp_link: 'https://wa.me/5521982646932?text=' + encodeURIComponent('Olá, Suzane! Sou ' + nome + ' e recebi o relatório do autodiagnóstico. Quero conversar sobre o meu caso.'),
     origem: 'site onepage',
     consentimento: 'sim'
@@ -217,3 +234,12 @@ export async function handleDiagnostico(request, env, ctx) {
 }
 
 export const metodoNaoPermitido = () => json({ ok: false, erro: 'Use POST.' }, 405);
+
+// Verificação rápida da configuração (abre no navegador). Não mostra nenhum valor secreto.
+export const statusConfig = env =>
+  json({
+    make_configurado: Boolean(env.MAKE_WEBHOOK_URL && env.MAKE_WEBHOOK_URL.trim().startsWith('https://hook.')),
+    ia_cloudflare: Boolean(env.AI),
+    ia_claude: Boolean(env.ANTHROPIC_API_KEY),
+    turnstile: Boolean(env.TURNSTILE_SECRET)
+  });

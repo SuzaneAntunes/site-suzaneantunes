@@ -1,6 +1,7 @@
 import { PERGUNTAS, calcular, rotulo } from './diagnostico.mjs';
 
 const WA = '5521982646932';
+const EMAIL = 'suzane@suzaneantunes.com.br';
 const $ = id => document.getElementById(id);
 const etapas = { perguntas: $('diag-perguntas'), resultado: $('diag-resultado'), relatorio: $('diag-relatorio') };
 const respostas = {};
@@ -75,7 +76,7 @@ function escapa(s) {
   return s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
-function renderRelatorio(texto) {
+function textoHtml(texto) {
   const out = [];
   let lista = false;
   texto.split('\n').map(l => l.trim()).filter(Boolean).forEach(l => {
@@ -90,7 +91,41 @@ function renderRelatorio(texto) {
     else out.push(`<p>${t}</p>`);
   });
   if (lista) out.push('</ul>');
-  $('diag-texto').innerHTML = out.join('');
+  return out.join('');
+}
+
+function numerosHtml() {
+  const e = calc.estimativa;
+  const cel = (r, v) => `<div><small>${r}</small><b>${escapa(String(v))}</b></div>`;
+  if (!e) return cel('Maior perda', calc.area) + cel('Urgência', calc.urgencia) + cel('Caminho indicado', calc.servico.nome);
+  return cel('Perda estimada por mês', e.valorMesTexto) + cel('Por ano', e.valorAnoTexto) + cel('Clientes perdidos por mês', e.clientesMes);
+}
+
+const NOTA = 'Simulação com premissa conservadora, feita com as suas respostas. Não é promessa de resultado.';
+
+function renderRelatorio(texto, nome, wa) {
+  const corpo = textoHtml(texto);
+  $('diag-texto').innerHTML = corpo;
+  $('diag-numeros').innerHTML = numerosHtml() + (calc.estimativa ? `<p class="nota">${NOTA}</p>` : '');
+
+  // Versão para salvar em PDF: papel branco, identidade visual e contatos clicáveis.
+  const hoje = new Date().toLocaleDateString('pt-BR');
+  const mail = `mailto:${EMAIL}?subject=${encodeURIComponent('Meu autodiagnóstico: ' + nome)}`;
+  $('impresso').innerHTML = `
+    <div class="imp-topo"><img src="assets/logo-suzane-antunes-escuro.png" alt="Suzane Antunes"><span>Arquiteta de Soluções Digitais<br>suzaneantunes.com.br</span></div>
+    <p class="imp-tag">Relatório do autodiagnóstico</p>
+    <h1 class="imp-titulo">Onde sua operação perde: ${escapa(calc.area)}</h1>
+    <p class="imp-para">Preparado para ${escapa(nome)} em ${hoje}. Urgência ${escapa(calc.urgencia)}. Caminho indicado: ${escapa(calc.servico.nome)}.</p>
+    ${calc.estimativa ? `<div class="imp-numeros">${numerosHtml()}</div><p class="imp-nota">${NOTA}</p>` : ''}
+    <div class="imp-texto">${corpo}</div>
+    <div class="imp-cta">
+      <p><strong>Vamos conversar sobre o seu resultado?</strong><br>Em 15 minutos eu mostro o que resolver primeiro no seu caso.</p>
+      <div class="imp-botoes">
+        <a href="${wa}">WhatsApp: (21) 98264-6932</a>
+        <a class="sec" href="${mail}">E-mail: ${EMAIL}</a>
+      </div>
+    </div>
+    <div class="imp-rodape"><span>Suzane Antunes · Arquiteta de Soluções Digitais</span><a href="https://www.suzaneantunes.com.br">www.suzaneantunes.com.br</a></div>`;
 }
 
 function linkWhatsApp(nome) {
@@ -131,8 +166,9 @@ $('diag-form').addEventListener('submit', async e => {
     const r = await fetch('/api/diagnostico', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(dados) });
     const d = await r.json().catch(() => ({}));
     if (!r.ok || !d.ok) throw new Error(d.erro || 'Não consegui gerar o relatório agora.');
-    renderRelatorio(d.relatorio);
-    $('diag-wa').href = linkWhatsApp(dados.nome);
+    const wa = linkWhatsApp(dados.nome);
+    renderRelatorio(d.relatorio, dados.nome, wa);
+    $('diag-wa').href = wa;
     mostra('relatorio');
     rolaParaCaixa();
   } catch (err) {

@@ -108,6 +108,20 @@ export const SERVICOS = {
   B: { nome: 'Diagnóstico de Processos', resumo: 'mapeamento de onde a operação trava, quanto isso custa e o que resolver primeiro, com tecnologia só onde fizer sentido' }
 };
 
+// Primeiros passos concretos por caminho. Usados no texto modelo e enviados à IA.
+export const PASSOS = {
+  A: [
+    'Listar as 20 perguntas que mais chegam no WhatsApp e a resposta certa para cada uma.',
+    'Definir em que momento a conversa passa para uma pessoa da equipe, e para quem.',
+    'Colocar um assistente para responder na hora, inclusive à noite e no fim de semana.'
+  ],
+  B: [
+    'Desenhar como o trabalho anda hoje, de ponta a ponta, e marcar onde ele para.',
+    'Medir quanto tempo e dinheiro cada gargalo consome por mês.',
+    'Escolher o que resolver primeiro, com tecnologia só onde fizer sentido.'
+  ]
+};
+
 export function validar(r) {
   if (!r || typeof r !== 'object') return false;
   return PERGUNTAS.every(p => p.opcoes.some(o => o.v === r[p.id]));
@@ -119,7 +133,7 @@ export function rotulo(id, v) {
   return o ? o.t : '';
 }
 
-const brl = n => 'R$ ' + Math.round(n).toLocaleString('pt-BR');
+const brl = n => 'R$\u00a0' + Math.round(n).toLocaleString('pt-BR');
 
 export function calcular(r) {
   const porta = (r.trava === 'espera' || r.trava === 'repetidas') ? 'A' : 'B';
@@ -162,20 +176,12 @@ export function relatorioModelo(nome, r, c) {
   linhas.push(`${primeiro}, a maior perda da sua operação hoje está em ${c.area}. ${c.frase} Pelas suas respostas, a urgência é ${c.urgencia}.`);
   linhas.push('## Quanto isso pode custar');
   if (c.estimativa) {
-    linhas.push(`Com cerca de ${c.estimativa.conversasMes} conversas por mês e um cliente valendo em torno de ${c.estimativa.ticketTexto}, se ${c.estimativa.taxaPercent}% das conversas forem clientes que desistem pela demora, são ${c.estimativa.clientesMes} clientes e cerca de ${c.estimativa.valorMesTexto} por mês (${c.estimativa.valorAnoTexto} por ano). É uma simulação com premissa conservadora, não uma promessa.`);
+    linhas.push(`Com cerca de ${c.estimativa.conversasMes} conversas por mês e um cliente valendo em torno de ${c.estimativa.ticketTexto}, se ${c.estimativa.taxaPercent}% das conversas forem clientes que desistem pela demora, são **${c.estimativa.clientesMes} clientes por mês** e cerca de **${c.estimativa.valorMesTexto} por mês**, ou **${c.estimativa.valorAnoTexto} por ano**. É uma simulação com premissa conservadora, não uma promessa.`);
   } else {
     linhas.push('Você preferiu não informar o valor de cada cliente, então não calculei a perda em reais. Na conversa, fazemos essa conta juntas com os seus números.');
   }
   linhas.push('## Primeiros passos');
-  if (c.porta === 'A') {
-    linhas.push('- Listar as 20 perguntas que mais chegam no WhatsApp e as respostas certas para cada uma.');
-    linhas.push('- Definir em que momento a conversa passa para uma pessoa da equipe.');
-    linhas.push('- Colocar um assistente para responder na hora, inclusive à noite e no fim de semana.');
-  } else {
-    linhas.push('- Desenhar como o trabalho anda hoje, de ponta a ponta, e onde ele para.');
-    linhas.push('- Medir quanto tempo e dinheiro cada gargalo consome.');
-    linhas.push('- Escolher o que resolver primeiro, com tecnologia só onde fizer sentido.');
-  }
+  PASSOS[c.porta].forEach(t => linhas.push('- ' + t));
   linhas.push('## Próximo passo');
   linhas.push(`O caminho indicado é o ${c.servico.nome}: ${c.servico.resumo}. Me chame no WhatsApp para conversarmos 15 minutos sobre o seu caso.`);
   return linhas.join('\n');

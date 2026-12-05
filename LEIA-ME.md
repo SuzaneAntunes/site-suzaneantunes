@@ -28,12 +28,18 @@ Estado em 05/12/2026: **nada publicado**. Domínio e e-mail (MX no Hostinger) in
   - `MAKE_WEBHOOK_URL` endereço do webhook "Site - Autodiagnóstico (leads)" no Make
   - `ANTHROPIC_API_KEY` (opcional, pago) só se um dia quiser o texto escrito pelo Claude
   - `TURNSTILE_SECRET` (opcional) chave secreta do Turnstile; a chave pública vai em `data-sitekey` no `index.html`
+- Conferir a configuração: abra `/api/status` no endereço do site. Mostra `make_configurado: true/false` (sem revelar o valor secreto).
 - Domínio próprio só com ok da Suzane, sem mexer nos registros de e-mail (MX, SPF, DKIM).
 
 ## IA (ordem de uso)
 1. Claude (`claude-opus-5-5`), só se existir `ANTHROPIC_API_KEY`. Pago à parte da assinatura do Claude: alguns centavos de dólar por relatório.
 2. Workers AI do Cloudflare (Llama 3.3 70B), vinculação `AI` já no `wrangler.jsonc`. Grátis dentro da cota diária.
 3. Texto modelo pelas regras, sem custo. Sempre funciona.
+
+## Relatório
+- Na tela: quadros com perda estimada por mês, por ano e clientes perdidos; valores em destaque no texto.
+- Salvar em PDF: versão própria em papel branco com logo escura (`assets/logo-suzane-antunes-escuro.png`), 1 página A4, botões clicáveis de WhatsApp e e-mail.
+- Primeiros passos fixos por caminho em `PASSOS` (`js/diagnostico.mjs`), usados pelo texto modelo e pela IA.
 Decisão de 05/12/2026: começar sem custo (opções 2 e 3).
 
 ## Pendências
