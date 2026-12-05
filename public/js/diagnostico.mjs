@@ -176,7 +176,7 @@ export function relatorioModelo(nome, r, c) {
   linhas.push(`${primeiro}, a maior perda da sua operação hoje está em ${c.area}. ${c.frase} Pelas suas respostas, a urgência é ${c.urgencia}.`);
   linhas.push('## Quanto isso pode custar');
   if (c.estimativa) {
-    linhas.push(`Com cerca de ${c.estimativa.conversasMes} conversas por mês e um cliente valendo em torno de ${c.estimativa.ticketTexto}, se ${c.estimativa.taxaPercent}% das conversas forem clientes que desistem pela demora, são **${c.estimativa.clientesMes} clientes por mês** e cerca de **${c.estimativa.valorMesTexto} por mês**, ou **${c.estimativa.valorAnoTexto} por ano**. É uma simulação com premissa conservadora, não uma promessa.`);
+    linhas.push(`${c.porta === 'B' ? `Além do tempo perdido com ${c.area}, a demora no atendimento também custa. ` : ''}Com cerca de ${c.estimativa.conversasMes} conversas por mês e um cliente valendo em torno de ${c.estimativa.ticketTexto}, se ${c.estimativa.taxaPercent}% das conversas forem clientes que desistem pela demora, são **${c.estimativa.clientesMes} clientes por mês** e cerca de **${c.estimativa.valorMesTexto} por mês**, ou **${c.estimativa.valorAnoTexto} por ano**. É uma simulação com premissa conservadora, não uma promessa.`);
   } else {
     linhas.push('Você preferiu não informar o valor de cada cliente, então não calculei a perda em reais. Na conversa, fazemos essa conta juntas com os seus números.');
   }

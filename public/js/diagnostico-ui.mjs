@@ -101,7 +101,7 @@ function numerosHtml() {
   return cel('Perda estimada por mês', e.valorMesTexto) + cel('Por ano', e.valorAnoTexto) + cel('Clientes perdidos por mês', e.clientesMes);
 }
 
-const NOTA = 'Simulação com premissa conservadora, feita com as suas respostas. Não é promessa de resultado.';
+const NOTA = 'Simulação de clientes perdidos pela demora no atendimento, com premissa conservadora e as suas respostas. Não é promessa de resultado.';
 
 function renderRelatorio(texto, nome, wa) {
   const corpo = textoHtml(texto);

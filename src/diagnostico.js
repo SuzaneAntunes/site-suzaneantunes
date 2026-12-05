@@ -21,6 +21,8 @@ Regras:
 - Seja concreto: cite as respostas da pessoa (quantas conversas por dia, quanto tempo demora a resposta, quem responde). Nada de frases genéricas como "identificar oportunidades de melhoria".
 - Use apenas os números que vierem no resultado calculado. Não invente estatísticas, médias de mercado, casos ou porcentagens.
 - Se houver simulação de perda, explique a conta em uma frase (conversas por mês, premissa, clientes perdidos) e destaque os valores em negrito com dois asteriscos, assim: **R$ 3.000 por mês** e **R$ 36.000 por ano**. Apresente como simulação com premissa conservadora, nunca como promessa.
+- A simulação de perda mede só clientes perdidos pela demora no atendimento. Se a área de maior perda não for o atendimento, diga que a simulação é uma perda adicional no atendimento, e não o custo da área principal.
+- Não se apresente nem diga o seu nome. Vá direto ao diagnóstico.
 - Em "Primeiros passos", use os passos de primeiros_passos, com as mesmas ideias, ajustando as palavras ao caso da pessoa.
 - Não prometa resultados. Não sugira demitir pessoas.
 - Venda a solução do problema, não a tecnologia. Se citar IA, diga que o assistente passa a conversa para uma pessoa da equipe quando precisa.
