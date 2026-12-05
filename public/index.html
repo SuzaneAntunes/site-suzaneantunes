@@ -392,7 +392,7 @@ section{overflow:hidden}
 .faq summary:hover{color:var(--azul-suave)}
 
 /* cases e depoimentos */
-.cases-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:44px 0 56px}
+.cases-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:44px 0 56px}
 .case{border:1px solid var(--azul-claro);border-radius:var(--raio);padding:28px 26px;background:linear-gradient(160deg,rgba(59,130,246,.10),rgba(255,255,255,.01));position:relative;overflow:hidden;transition:transform .35s var(--ease),border-color .35s}
 .case:hover{transform:translateY(-4px);border-color:rgba(59,130,246,.6)}
 .case small{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--azul-suave);font-weight:700;margin-bottom:14px}
@@ -402,7 +402,6 @@ section{overflow:hidden}
 .dep-titulo{font-family:var(--serif);font-size:clamp(24px,2.8vw,32px);margin:0 0 24px}
 .dep-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
 .dep{grid-column:span 2}
-.dep:nth-last-child(-n+2){grid-column:span 3}
 .dep{margin:0;border:1px solid var(--azul-claro);border-radius:var(--raio);padding:26px 24px;background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.01));display:flex;flex-direction:column;gap:18px;transition:border-color .3s,transform .35s var(--ease)}
 .dep:hover{border-color:rgba(254,86,34,.5);transform:translateY(-3px)}
 .dep.grande{grid-column:span 4}
@@ -412,11 +411,13 @@ section{overflow:hidden}
 .dep figcaption b{display:block;color:var(--branco);font-size:15px}
 .av{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;color:var(--azul-suave);background:rgba(59,130,246,.16);border:1px solid rgba(59,130,246,.4)}
 .dep-nota{margin:22px 0 0;font-size:13px;color:var(--cinza)}
+.rec-grid{grid-template-columns:repeat(3,1fr)}
+.rec-grid .dep{grid-column:auto}
 
 /* parallax e movimento */
 [data-px]{transform:translate3d(0,var(--py,0px),0)}
 .js .rv{transform:translateY(22px)}
-@media (max-width:1040px){.cases-grid{grid-template-columns:1fr 1fr}.dep-grid{grid-template-columns:1fr 1fr}.dep,.dep.grande,.dep:nth-last-child(-n+2){grid-column:auto}.dep.grande{grid-column:span 2}}
+@media (max-width:1040px){.cases-grid{grid-template-columns:1fr 1fr}.dep-grid,.rec-grid{grid-template-columns:1fr 1fr}.dep,.dep.grande{grid-column:auto}.dep.grande{grid-column:span 2}.rec-grid .dep:last-child{grid-column:span 2}}
 @media (max-width:880px){
   .hero{padding:104px 0 64px}
   .hero .foto{order:-1;width:150px;justify-self:start}
@@ -427,10 +428,10 @@ section{overflow:hidden}
   .credenciais li{width:auto;align-items:flex-start;font-size:13px;line-height:1.35;background:rgba(255,255,255,.04);border:1px solid var(--azul-claro);border-radius:12px;padding:10px 12px}
   .credenciais li::before{margin-top:6px}
   .dores-grid,.passos{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-left:-18px;margin-right:-18px;padding:0 18px 14px;scroll-padding-left:18px;scrollbar-width:none}
-  .dores-grid::-webkit-scrollbar,.passos::-webkit-scrollbar,.dep-grid::-webkit-scrollbar,.cases-grid::-webkit-scrollbar{display:none}
+  .dores-grid::-webkit-scrollbar,.passos::-webkit-scrollbar,.dep-grid::-webkit-scrollbar,.cases-grid::-webkit-scrollbar,.rec-grid::-webkit-scrollbar{display:none}
   .dor,.passo{flex:0 0 78%;scroll-snap-align:start}
   .passo{padding:0 8px 0 0}
-  .cases-grid,.dep-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-left:-18px;margin-right:-18px;padding:0 18px 14px;scroll-padding-left:18px;scrollbar-width:none}
+  .cases-grid,.dep-grid,.rec-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-left:-18px;margin-right:-18px;padding:0 18px 14px;scroll-padding-left:18px;scrollbar-width:none}
   .case,.dep,.dep.grande{flex:0 0 84%;scroll-snap-align:start}
   .exp p.cl{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
   .exp.aberto p.cl{display:block}
@@ -754,13 +755,15 @@ section{overflow:hidden}
     <div class="cases-grid">
       <article class="case rv"><small>Marketplace próprio</small><strong>Da ideia <i>à aprovação</i></strong><p>Estudo de viabilidade comercial e tecnológica, seleção do parceiro de desenvolvimento e integração de marcas, até a aprovação para implementação.</p></article>
       <article class="case rv" style="--d:.08s"><small>Ecommerce e marketplaces</small><strong>R$ 2,1 <i>mi</i></strong><p>Participação em campanhas de Black Friday em mais de sete marketplaces, mantendo reputação e prazos das plataformas.</p></article>
-      <article class="case rv" style="--d:.16s"><small>Consultoria e implementação</small><strong>500<i>+</i> lojistas</strong><p>Lojas virtuais integradas a ERPs e CRMs, do levantamento das necessidades à entrega.</p></article>
+      <article class="case rv" style="--d:.16s"><small>Propostas e projetos</small><strong>95<i>%</i></strong><p>das propostas convertidas em contratos nos projetos sob minha gestão.</p></article>
+      <article class="case rv" style="--d:.24s"><small>Consultoria e implementação</small><strong>500<i>+</i> lojistas</strong><p>Lojas virtuais integradas a ERPs e CRMs, do levantamento das necessidades à entrega.</p></article>
     </div>
 
     <h3 class="dep-titulo rv">O que clientes dizem</h3>
     <div class="dep-grid">
       <figure class="dep grande rv"><blockquote>A Suzane foi e está sendo atenciosa, prestativa, educada e super paciente durante todo o processo. Sempre disposta a ajudar, tirar dúvidas e explicar com clareza cada detalhe. Mostrou profissionalismo, eficiência e muito carinho em todo o atendimento.</blockquote><figcaption><span class="av" aria-hidden="true">VM</span><span><b>Viviane Ruiz Morais</b>Vivi's Style</span></figcaption></figure>
       <figure class="dep rv" style="--d:.08s"><blockquote>Suzane sempre prestou um apoio excelente. No pré e pós entrega da loja. Excelente profissional.</blockquote><figcaption><span class="av" aria-hidden="true">GM</span><span><b>Gustavo Menezes Barreto</b>Maavo</span></figcaption></figure>
+      <figure class="dep rv" style="--d:.08s"><blockquote>Nossa comunicação e marketing foi de zero a cem, com um retorno mais do que esperado nos resultados de vendas da minha empresa.</blockquote><figcaption><span class="av" aria-hidden="true">GM</span><span><b>Geovane Mazzaro</b>Sócio fundador, URS Global</span></figcaption></figure>
       <figure class="dep rv"><blockquote>Diante de todas as minhas dificuldades, foi muito paciente, atenciosa, disponível, sempre me apresentando soluções frente às minhas limitações. Sei que fui uma cliente que deu muito trabalho, mas ela não desistiu de mim.</blockquote><figcaption><span class="av" aria-hidden="true">MM</span><span><b>Marcia Meola</b>Pedra Nativa Semijoias</span></figcaption></figure>
       <figure class="dep rv"><blockquote>A responsável pelo nosso atendimento foi uma excelente profissional, esclareceu todas as nossas dúvidas, deu sugestões, nos auxiliou em tudo.</blockquote><figcaption><span class="av" aria-hidden="true">A</span><span><b>Alessandra</b>Avodahmodacrista</span></figcaption></figure>
     </div>
@@ -788,21 +791,28 @@ section{overflow:hidden}
     <ol class="linha-tempo">
       <li class="exp rv">
         <p class="quando"><b>Enel X</b>2022 a 2025</p>
-        <div><h3>Especialista em Estruturação de Canais Digitais</h3><p class="cl">Conduzi a viabilização de um marketplace próprio, do estudo de viabilidade à seleção do parceiro de desenvolvimento e à integração de marcas como Samsung, Electrolux e LG, até a aprovação para implementação. Fui o ponto focal entre o canal digital e o time global de TI.</p><button type="button" class="mais-btn" aria-expanded="false">Ler mais</button></div>
+        <div><h3>Analista de Produto e Canais Digitais</h3><p class="cl">Conduzi a viabilização de um marketplace próprio, do estudo de viabilidade à seleção do parceiro de desenvolvimento e à integração de marcas como Samsung, Electrolux e LG, até a aprovação para implementação. Fui o ponto focal entre o canal digital e o time global de TI.</p><button type="button" class="mais-btn" aria-expanded="false">Ler mais</button></div>
       </li>
       <li class="exp rv">
         <p class="quando"><b>ID Commerce</b>2021 a 2025</p>
-        <div><h3>Gestora de Operações e Tecnologia</h3><p class="cl">Projetos de e-commerce e integração para mais de 500 lojistas, como parceira de implementação Nuvemshop. Concebi e estruturei o Tooliza AI, SaaS com 30 agentes de IA para o varejo online: roadmap, arquitetura dos agentes e plataforma.</p><button type="button" class="mais-btn" aria-expanded="false">Ler mais</button></div>
+        <div><h3>Gestora de Projetos Digitais e Operações</h3><p class="cl">Projetos de e-commerce e integração para mais de 500 lojistas, como parceira de implementação Nuvemshop. Concebi e estruturei o Tooliza AI, SaaS com 30 agentes de IA para o varejo online: roadmap, arquitetura dos agentes e plataforma.</p><button type="button" class="mais-btn" aria-expanded="false">Ler mais</button></div>
       </li>
       <li class="exp rv">
         <p class="quando"><b>AGF Import</b>2019 a 2020</p>
-        <div><h3>Analista de Operações</h3><p class="cl">Operação de vendas em mais de sete marketplaces, entre eles Amazon, Mercado Livre e B2W, com Black Friday acima de R$ 2,1 milhões em faturamento, mantendo reputação e prazos exigidos pelas plataformas.</p><button type="button" class="mais-btn" aria-expanded="false">Ler mais</button></div>
+        <div><h3>Analista de Marketing Digital, Ecommerce e Marketplaces</h3><p class="cl">Operação de vendas em mais de sete marketplaces, entre eles Amazon, Mercado Livre e B2W, com Black Friday acima de R$ 2,1 milhões em faturamento, mantendo reputação e prazos exigidos pelas plataformas.</p><button type="button" class="mais-btn" aria-expanded="false">Ler mais</button></div>
       </li>
       <li class="exp rv">
-        <p class="quando"><b>Agência digital própria</b>2009 a 2020</p>
+        <p class="quando"><b>ID Commerce</b>2009 a 2020</p>
         <div><h3>Gestora de Projetos Digitais</h3><p class="cl">Mais de 1.000 empresas atendidas em 11 anos, com gestão de projetos do briefing à entrega.</p><button type="button" class="mais-btn" aria-expanded="false">Ler mais</button></div>
       </li>
     </ol>
+
+    <h3 class="dep-titulo rv" style="margin-top:64px">Indicações no LinkedIn</h3>
+    <div class="dep-grid rec-grid">
+      <figure class="dep rv"><blockquote>A Suzane sempre apresentou forte habilidade para estruturar processos, conectar tecnologia às necessidades do negócio e conduzir iniciativas com organização, senso de prioridade e foco em resultados. [...] Recomendo sua atuação pela combinação entre visão estratégica, capacidade de execução e compromisso com a geração de valor.</blockquote><figcaption><span class="av" aria-hidden="true">SC</span><span><b>Simone Cândido</b>Gerente de Gente e Gestão, contratou a Suzane em 2019 · LinkedIn</span></figcaption></figure>
+      <figure class="dep rv" style="--d:.08s"><blockquote>Suzane é uma profissional proativa, organizada e confiável, com grande capacidade de estruturar processos, acompanhar entregas e manter projetos fluindo mesmo em contextos dinâmicos e desafiadores. [...] Recomendo Suzane com tranquilidade para posições de gestão e coordenação de projetos.</blockquote><figcaption><span class="av" aria-hidden="true">FM</span><span><b>Fernanda Martins</b>Head de Marketing, contratou a Suzane como Gerente de Projetos · LinkedIn</span></figcaption></figure>
+      <figure class="dep rv" style="--d:.16s"><blockquote>Suzane é competente, focada, autodidata e excelente em tudo que faz. Com ela não existem surpresas nas entrelinhas do que foi pactuado, exceto se for no quesito encantamento e satisfação com o trabalho prestado! Recomendo de olhos fechados! Podem confiar!</blockquote><figcaption><span class="av" aria-hidden="true">PF</span><span><b>Priscilla França</b>Gerente Comercial e de Sucesso do Cliente · LinkedIn</span></figcaption></figure>
+    </div>
 
     <div class="extras">
       <div class="extra rv">
