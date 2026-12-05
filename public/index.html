@@ -420,6 +420,27 @@ footer .base{margin-top:44px;padding-top:24px;border-top:1px solid var(--azul-cl
   .imp-rodape{margin-top:12px;font-size:8.5pt;color:#64748B;display:flex;justify-content:space-between}
 }
 }
+/* Exemplo do atendimento */
+.exemplo{background:var(--azul-medio)}
+.exemplo-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center}
+.exemplo .h2 em{font-style:italic;color:var(--laranja)}
+.exemplo .sub{color:#CBD5E1;font-size:18px}
+.exemplo-lista{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:12px}
+.exemplo-lista li{padding-left:30px;position:relative;color:#E2E8F0}
+.exemplo-lista li::before{content:"";position:absolute;left:0;top:9px;width:14px;height:8px;border-left:2px solid var(--laranja);border-bottom:2px solid var(--laranja);transform:rotate(-45deg)}
+.celular{margin:0;justify-self:center;width:min(100%,360px);background:#0B141A;border:8px solid #1F2937;border-radius:36px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.7)}
+.cel-topo{display:flex;align-items:center;gap:12px;background:#1F2C34;padding:14px 16px}
+.cel-topo strong{display:block;font-size:15px}
+.cel-topo small{color:#8696A0;font-size:12px}
+.cel-avatar{width:36px;height:36px;border-radius:50%;background:var(--laranja);color:var(--azul);display:grid;place-items:center;font-weight:800;font-size:13px}
+.cel-chat{padding:16px 12px 20px;display:flex;flex-direction:column;gap:8px;min-height:380px}
+.msg{max-width:82%;margin:0;padding:8px 10px 18px;border-radius:10px;font-size:14px;line-height:1.4;position:relative;color:#E9EDEF}
+.msg span{position:absolute;right:8px;bottom:4px;font-size:10.5px;color:#8696A0}
+.msg.cli{align-self:flex-end;background:#005C4B;border-top-right-radius:2px}
+.msg.bot{align-self:flex-start;background:#1F2C34;border-top-left-radius:2px}
+.msg.sis{align-self:center;background:rgba(254,86,34,.15);color:#FFD2C2;font-size:12.5px;padding:6px 12px;border-radius:8px;text-align:center}
+.celular figcaption{text-align:center;font-size:12px;color:#8696A0;padding:0 0 14px;background:#0B141A;letter-spacing:.08em;text-transform:uppercase}
+@media (max-width:880px){.exemplo-grid{grid-template-columns:1fr;gap:40px}}
 </style>
 </head>
 <body>
@@ -598,6 +619,34 @@ footer .base{margin-top:44px;padding-top:24px;border-top:1px solid var(--azul-cl
       </article>
     </div>
     <p class="depois rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg><span>Depois do começo, sigo junto: implemento automações e integrações entre sistemas, acompanho mês a mês e, quando nenhuma ferramenta pronta resolve, desenho um sistema sob medida.</span></p>
+  </div>
+</section>
+
+<!-- 3b. EXEMPLO DO ATENDIMENTO 24H -->
+<section class="exemplo" id="exemplo" aria-labelledby="h-exemplo">
+  <div class="wrap exemplo-grid">
+    <div>
+      <p class="label rv">Como fica depois</p>
+      <h2 class="h2 rv" id="h-exemplo">Uma mensagem às 23h não fica mais <em>sem resposta.</em></h2>
+      <p class="sub rv">O assistente responde na hora com as informações da sua empresa. Quando a conversa pede uma pessoa, ele passa para a sua equipe com o resumo pronto, e ninguém precisa perguntar tudo de novo.</p>
+      <ul class="exemplo-lista rv">
+        <li>Responde dúvidas frequentes a qualquer hora</li>
+        <li>Coleta o que a equipe precisa saber</li>
+        <li>Passa para uma pessoa quando é hora de fechar</li>
+      </ul>
+    </div>
+    <figure class="celular rv" aria-label="Exemplo ilustrativo de conversa no WhatsApp">
+      <div class="cel-topo"><span class="cel-avatar" aria-hidden="true">LE</span><div><strong>Loja Exemplo</strong><small>online</small></div></div>
+      <div class="cel-chat">
+        <p class="msg cli">Oi! Vocês entregam no sábado? Queria fazer um pedido grande<span>23:04</span></p>
+        <p class="msg bot">Oi, Ana! Entregamos sim, aos sábados das 8h às 14h. Para pedidos grandes, qual a quantidade e o bairro de entrega?<span>23:04</span></p>
+        <p class="msg cli">Umas 40 unidades, no Centro<span>23:05</span></p>
+        <p class="msg bot">Perfeito. Para 40 unidades temos condição especial. Vou passar sua conversa para a Carla, da nossa equipe, que te manda a proposta amanhã às 9h. Pode ser?<span>23:05</span></p>
+        <p class="msg cli">Pode sim, obrigada!<span>23:06</span></p>
+        <p class="msg sis">Conversa enviada para a equipe com o resumo do pedido</p>
+      </div>
+      <figcaption>Exemplo ilustrativo</figcaption>
+    </figure>
   </div>
 </section>
 
