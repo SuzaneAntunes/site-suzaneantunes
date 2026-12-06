@@ -1,4 +1,4 @@
-import { PERGUNTAS, calcular, rotulo } from './diagnostico.mjs';
+import { PERGUNTAS, calcular, montaRelatorio } from './diagnostico.mjs';
 
 const WA = '5521982646932';
 const EMAIL = 'suzane@suzaneantunes.com.br';
@@ -76,50 +76,46 @@ function escapa(s) {
   return s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
-function textoHtml(texto) {
+const negrito = t => escapa(t).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+const cards = rel => rel.perda.cards.map(x => `<div><small>${escapa(x.rotulo)}</small><b>${escapa(x.valor)}</b></div>`).join('');
+
+// Corpo do relatório: mesma estrutura na tela e no PDF.
+function corpoHtml(rel, wa, imp) {
   const out = [];
-  let lista = false;
-  texto.split('\n').map(l => l.trim()).filter(Boolean).forEach(l => {
-    const t = escapa(l).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
-    if (l.startsWith('- ')) {
-      if (!lista) { out.push('<ul>'); lista = true; }
-      out.push(`<li>${t.slice(2)}</li>`);
-      return;
-    }
-    if (lista) { out.push('</ul>'); lista = false; }
-    if (l.startsWith('## ')) out.push(`<h4>${t.slice(3)}</h4>`);
-    else out.push(`<p>${t}</p>`);
-  });
-  if (lista) out.push('</ul>');
+  if (rel.perda) {
+    out.push(imp
+      ? `<div class="imp-perda"><h4>${escapa(rel.perda.titulo)}</h4><div class="imp-numeros">${cards(rel)}</div><p class="imp-nota">${escapa(rel.perda.nota)}</p></div>`
+      : `<div class="rel-perda"><h4>${escapa(rel.perda.titulo)}</h4><div class="rel-cards">${cards(rel)}</div><p class="nota">${escapa(rel.perda.nota)}</p></div>`);
+  }
+  const sec = (titulo, html) => imp ? `<h4>${titulo}</h4>${html}` : `<div class="rel-sec"><h4>${titulo}</h4>${html}</div>`;
+  out.push(sec('O que suas respostas mostram', `<p>${escapa(rel.diagnostico)}</p>`));
+  out.push(sec('Quanto sua empresa deixa de ganhar', rel.ganho.map(g => `<p>${negrito(g)}</p>`).join('')));
+  const itens = rel.passos.map((p, i) => {
+    const botao = p.contato && !imp ? `<a class="btn" href="${wa}" target="_blank" rel="noopener">Falar com a Suzane no WhatsApp</a>` : '';
+    return `<li${p.contato ? ' class="rp-ct"' : ''}><span class="n">${i + 1}</span><div><strong>${escapa(p.titulo)}</strong><p>${escapa(p.texto)}</p>${botao}</div></li>`;
+  }).join('');
+  out.push(sec('Seu plano em 3 passos', `<ol class="${imp ? 'imp-passos' : 'rel-passos'}">${itens}</ol>`));
   return out.join('');
 }
 
-function numerosHtml() {
-  const e = calc.estimativa;
-  const cel = (r, v) => `<div><small>${r}</small><b>${escapa(String(v))}</b></div>`;
-  if (!e) return cel('Maior perda', calc.area) + cel('Urgência', calc.urgencia) + cel('Caminho indicado', calc.servico.nome);
-  return cel('Perda estimada por mês', e.valorMesTexto) + cel('Por ano', e.valorAnoTexto) + cel('Clientes perdidos por mês', e.clientesMes);
-}
-
-const NOTA = 'Simulação de clientes perdidos pela demora no atendimento, com premissa conservadora e as suas respostas. Não é promessa de resultado.';
-
-function renderRelatorio(texto, nome, wa) {
-  const corpo = textoHtml(texto);
-  $('diag-texto').innerHTML = corpo;
-  $('diag-numeros').innerHTML = numerosHtml() + (calc.estimativa ? `<p class="nota">${NOTA}</p>` : '');
+function renderRelatorio(rel, nome, wa) {
+  $('rel-titulo').innerHTML = `Onde sua empresa perde: <span>${escapa(calc.area)}</span>`;
+  $('rel-resumo').textContent = rel.resumo;
+  $('rel-corpo').innerHTML = corpoHtml(rel, wa, false);
+  $('rel-fecho').innerHTML = negrito(rel.fechamento);
 
   // Versão para salvar em PDF: papel branco, identidade visual e contatos clicáveis.
   const hoje = new Date().toLocaleDateString('pt-BR');
   const mail = `mailto:${EMAIL}?subject=${encodeURIComponent('Meu autodiagnóstico: ' + nome)}`;
+  $('rel-email').href = mail;
   $('impresso').innerHTML = `
     <div class="imp-topo"><img src="assets/logo-suzane-antunes-escuro.png" alt="Suzane Antunes"><span>Arquiteta de Soluções Digitais<br>suzaneantunes.com.br</span></div>
     <p class="imp-tag">Relatório do autodiagnóstico</p>
-    <h1 class="imp-titulo">Onde sua operação perde: ${escapa(calc.area)}</h1>
-    <p class="imp-para">Preparado para ${escapa(nome)} em ${hoje}. Urgência ${escapa(calc.urgencia)}. Caminho indicado: ${escapa(calc.servico.nome)}.</p>
-    ${calc.estimativa ? `<div class="imp-numeros">${numerosHtml()}</div><p class="imp-nota">${NOTA}</p>` : ''}
-    <div class="imp-texto">${corpo}</div>
+    <h1 class="imp-titulo">${escapa(rel.titulo)}</h1>
+    <p class="imp-para">Preparado para ${escapa(nome)} em ${hoje}. ${escapa(rel.resumo)}</p>
+    <div class="imp-texto">${corpoHtml(rel, wa, true)}</div>
     <div class="imp-cta">
-      <p><strong>Vamos conversar sobre o seu resultado?</strong><br>Em 15 minutos eu mostro o que resolver primeiro no seu caso.</p>
+      <p><strong>${negrito(rel.fechamento).replace(/<\/?strong>/g, '')}</strong><br>Vamos resolver? Em 15 minutos eu mostro o que fazer primeiro no seu caso, sem compromisso.</p>
       <div class="imp-botoes">
         <a href="${wa}">WhatsApp: (21) 98264-6932</a>
         <a class="sec" href="${mail}">E-mail: ${EMAIL}</a>
@@ -133,7 +129,7 @@ function linkWhatsApp(nome) {
     `Olá, Suzane! Sou ${nome} e fiz o autodiagnóstico no seu site.`,
     `Resultado: minha operação perde mais em ${calc.area} (urgência ${calc.urgencia}).`,
     `Caminho indicado: ${calc.servico.nome}.`,
-    calc.estimativa ? `Perda estimada: cerca de ${calc.estimativa.valorMesTexto} por mês.` : '',
+    calc.estimativa ? `Pelo diagnóstico, minha empresa deixa de ganhar cerca de ${calc.estimativa.valorMesTexto} por mês.` : '',
     'Quero conversar sobre o meu caso.'
   ].filter(Boolean);
   return `https://wa.me/${WA}?text=${encodeURIComponent(linhas.join('\n'))}`;
@@ -167,7 +163,8 @@ $('diag-form').addEventListener('submit', async e => {
     const d = await r.json().catch(() => ({}));
     if (!r.ok || !d.ok) throw new Error(d.erro || 'Não consegui gerar o relatório agora.');
     const wa = linkWhatsApp(dados.nome);
-    renderRelatorio(d.relatorio, dados.nome, wa);
+    const rel = montaRelatorio(dados.nome, respostas, calc, d.diagnostico);
+    renderRelatorio(rel, dados.nome, wa);
     $('diag-wa').href = wa;
     mostra('relatorio');
     rolaParaCaixa();
