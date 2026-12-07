@@ -108,20 +108,6 @@ export const SERVICOS = {
   B: { nome: 'Diagnóstico de Processos', resumo: 'mapeamento de onde a operação trava, quanto isso custa e o que resolver primeiro, com tecnologia só onde fizer sentido' }
 };
 
-// Primeiros passos concretos por caminho. Usados no texto modelo e enviados à IA.
-export const PASSOS = {
-  A: [
-    'Listar as 20 perguntas que mais chegam no WhatsApp e a resposta certa para cada uma.',
-    'Definir em que momento a conversa passa para uma pessoa da equipe, e para quem.',
-    'Colocar um assistente para responder na hora, inclusive à noite e no fim de semana.'
-  ],
-  B: [
-    'Desenhar como o trabalho anda hoje, de ponta a ponta, e marcar onde ele para.',
-    'Medir quanto tempo e dinheiro cada gargalo consome por mês.',
-    'Escolher o que resolver primeiro, com tecnologia só onde fizer sentido.'
-  ]
-};
-
 export function validar(r) {
   if (!r || typeof r !== 'object') return false;
   return PERGUNTAS.every(p => p.opcoes.some(o => o.v === r[p.id]));
@@ -168,21 +154,126 @@ export function calcular(r) {
   };
 }
 
-// Texto modelo, usado quando a IA não responde. Mesmo formato do relatório da IA.
-export function relatorioModelo(nome, r, c) {
-  const primeiro = (nome || '').trim().split(/\s+/)[0] || 'Olá';
-  const linhas = [];
-  linhas.push('## O que suas respostas mostram');
-  linhas.push(`${primeiro}, a maior perda da sua operação hoje está em ${c.area}. ${c.frase} Pelas suas respostas, a urgência é ${c.urgencia}.`);
-  linhas.push('## Quanto isso pode custar');
-  if (c.estimativa) {
-    linhas.push(`${c.porta === 'B' ? `Além do tempo perdido com ${c.area}, a demora no atendimento também custa. ` : ''}Com cerca de ${c.estimativa.conversasMes} conversas por mês e um cliente valendo em torno de ${c.estimativa.ticketTexto}, se ${c.estimativa.taxaPercent}% das conversas forem clientes que desistem pela demora, são **${c.estimativa.clientesMes} clientes por mês** e cerca de **${c.estimativa.valorMesTexto} por mês**, ou **${c.estimativa.valorAnoTexto} por ano**. É uma simulação com premissa conservadora, não uma promessa.`);
+// ---------------------------------------------------------------------------
+// Relatório completo (tela, PDF, e-mail e planilha).
+// A estrutura é fixa; o conteúdo muda conforme as respostas de cada lead.
+// Só o parágrafo "O que suas respostas mostram" pode vir da IA; o resto sai daqui.
+// ---------------------------------------------------------------------------
+
+const INVEST_TETO = { ate300: 300, '300a600': 600, '600a1500': 1500, mais1500: 1500 };
+const QUEM_TXT = {
+  eu: 'você mesma(o) respondendo o WhatsApp',
+  uma: 'uma pessoa da equipe respondendo o WhatsApp',
+  varias: 'mais de uma pessoa respondendo o WhatsApp',
+  ninguem: 'ninguém responsável fixo pelo WhatsApp'
+};
+const TEMPO_TXT = {
+  nahora: 'respondidas na hora',
+  mesmodia: 'respondidas só no mesmo dia',
+  diautil: 'respondidas só no dia útil seguinte',
+  semresposta: 'que às vezes ficam sem resposta'
+};
+const INVEST_TXT = { ate300: 'de até R$ 300', '300a600': 'de R$ 300 a R$ 600', '600a1500': 'de R$ 600 a R$ 1.500', mais1500: 'de mais de R$ 1.500' };
+const num = n => Number(n).toLocaleString('pt-BR');
+const VOLUME_TXT = { ate5: 'até 5', '6a20': 'de 6 a 20', '21a50': 'de 21 a 50', mais50: 'mais de 50' };
+
+export const primeiroNome = nome => (nome || '').trim().split(/\s+/)[0] || '';
+
+// Parágrafo do diagnóstico sem IA (também é o que a IA recebe como base).
+export function diagnosticoModelo(nome, r, c) {
+  const p = primeiroNome(nome);
+  return `${p ? p + ', a' : 'A'} maior perda da sua operação hoje está em ${c.area}. ${c.frase} ` +
+    `Chegam ${VOLUME_TXT[r.volume]} conversas novas por dia, com ${QUEM_TXT[r.quem]} e mensagens da noite ${TEMPO_TXT[r.tempo]}. Somando tudo, a urgência é ${c.urgencia}.`;
+}
+
+function passos(r, c) {
+  const p1 = {
+    espera: 'Anote, por uma semana, quantas conversas chegam fora do horário e quantas só são respondidas no dia seguinte. Esse é o tamanho da fila que hoje desiste.',
+    repetidas: 'Liste as 20 perguntas que mais chegam no WhatsApp e a resposta certa para cada uma. É isso que hoje consome o dia da equipe.',
+    retrabalho: 'Liste em quais planilhas e sistemas a mesma informação é digitada mais de uma vez, e quem faz cada digitação.',
+    decisao: 'Escolha as 3 decisões que mais travam a operação e anote de onde vem a informação de cada uma.'
+  }[r.trava];
+  const p2 = c.porta === 'A'
+    ? {
+        eu: 'Separe o que só você precisa atender (negociação, casos delicados) do que pode ser respondido sem você.',
+        uma: 'Defina em que momento a conversa passa para a pessoa da equipe e o que ela não precisa mais repetir.',
+        varias: 'Combine um padrão único de resposta e quem assume cada tipo de conversa, para o cliente não receber respostas diferentes.',
+        ninguem: 'Escolha uma pessoa responsável pelo WhatsApp e o momento em que a conversa passa para ela.'
+      }[r.quem]
+    : {
+        retrabalho: 'Anote, por uma semana, quanto tempo a equipe gasta copiando e conferindo dados. Esse tempo também é dinheiro.',
+        decisao: 'Registre como cada área faz a mesma tarefa hoje, para enxergar onde o processo diverge.'
+      }[r.trava];
+  const p3 = c.porta === 'A'
+    ? `Eu mostro como deixar o seu atendimento respondendo na hora${r.tempo !== 'nahora' ? ', inclusive à noite e no fim de semana,' : ''} e passando para uma pessoa da equipe quando precisa. E o que dá para colocar no ar primeiro.`
+    : `Eu mostro onde está o maior gargalo no seu caso, quanto ele custa e o que resolver primeiro, com tecnologia só onde fizer sentido.`;
+  const t1 = { espera: 'Meça a fila', repetidas: 'Liste o que se repete', retrabalho: 'Mapeie o retrabalho', decisao: 'Mapeie as decisões' }[r.trava];
+  const t2 = c.porta === 'A' ? 'Organize quem faz o quê' : (r.trava === 'retrabalho' ? 'Meça o custo' : 'Compare as áreas');
+  return [
+    { titulo: t1, texto: p1 },
+    { titulo: t2, texto: p2 },
+    { titulo: 'Converse 15 minutos comigo', texto: p3, contato: true }
+  ];
+}
+
+export function montaRelatorio(nome, r, c, diagnosticoIA) {
+  const e = c.estimativa;
+  const rel = {
+    titulo: `Onde sua empresa perde: ${c.area}`,
+    resumo: `Urgência ${c.urgencia}. Caminho indicado: ${c.servico.nome}.`,
+    diagnostico: diagnosticoIA || diagnosticoModelo(nome, r, c),
+    perda: null,
+    ganho: [],
+    passos: passos(r, c),
+    fechamento: ''
+  };
+
+  if (e) {
+    rel.perda = {
+      titulo: 'Dinheiro que sua empresa deixa na mesa',
+      cards: [
+        { rotulo: 'Vendas perdidas por mês', valor: e.valorMesTexto },
+        { rotulo: 'Por ano', valor: e.valorAnoTexto },
+        { rotulo: 'Clientes que desistem por mês', valor: String(e.clientesMes) }
+      ],
+      nota: 'Isto não é preço de serviço. É o que sua empresa deixa de ganhar hoje, numa simulação conservadora feita com as suas respostas.'
+    };
+    rel.ganho.push(
+      `${c.porta === 'B' ? `Além do tempo perdido com ${c.area}, a demora no atendimento também custa. ` : ''}` +
+      `Com cerca de ${num(e.conversasMes)} conversas por mês e um cliente valendo em torno de ${e.ticketTexto}, se só ${e.taxaPercent}% das conversas forem clientes que desistem pela demora, ${e.clientesMes === 1 ? 'é **1 cliente por mês** indo embora' : `são **${e.clientesMes} clientes por mês** indo embora`}. ` +
+      `Isso dá **${e.valorMesTexto} por mês** em vendas que não acontecem, ou **${e.valorAnoTexto} por ano**.`
+    );
+    const teto = INVEST_TETO[r.investimento];
+    if (teto) {
+      const faixa = INVEST_TXT[r.investimento];
+      const vezes = Math.floor(e.valorMes / teto);
+      if (vezes >= 2) {
+        rel.ganho.push(`Você contou que um investimento ${faixa} por mês faria sentido para resolver isso. A perda estimada é **${vezes} vezes** ${r.investimento === 'mais1500' ? 'R$ 1.500' : 'o maior valor que você citou'}. Ou seja: resolver custa bem menos do que continuar perdendo.`);
+      } else if (e.valorMes >= teto) {
+        rel.ganho.push(`Você contou que um investimento ${faixa} por mês faria sentido. Só a perda estimada no atendimento já cobre esse valor, antes mesmo de contar o tempo que a equipe ganha de volta.`);
+      } else {
+        rel.ganho.push(`A conta acima considera só os clientes que desistem pela demora. O tempo que a equipe gasta com isso entra na conversa, e é ali que costuma estar o maior ganho.`);
+      }
+    } else {
+      rel.ganho.push('Qualquer solução que custe menos do que isso por mês já se paga só com os clientes que hoje vão embora.');
+    }
+    if (c.porta === 'B') rel.ganho.push('E essa conta ainda não inclui as horas da equipe com retrabalho e conferência.');
+    rel.fechamento = e.valorMes >= 1000
+      ? `Cada mês sem resolver custa cerca de **${e.valorMesTexto}**.`
+      : 'Quanto antes isso for resolvido, mais tempo e mais clientes ficam com a sua empresa.';
   } else {
-    linhas.push('Você preferiu não informar o valor de cada cliente, então não calculei a perda em reais. Na conversa, fazemos essa conta juntas com os seus números.');
+    rel.ganho.push('Você preferiu não informar o valor de cada cliente, então ainda não dá para colocar a perda em reais. Com esse número, em 15 minutos eu mostro quanto sua empresa deixa de ganhar por mês e o que resolver primeiro.');
+    rel.fechamento = 'Quanto antes isso for resolvido, menos sua empresa deixa de ganhar.';
   }
-  linhas.push('## Primeiros passos');
-  PASSOS[c.porta].forEach(t => linhas.push('- ' + t));
-  linhas.push('## Próximo passo');
-  linhas.push(`O caminho indicado é o ${c.servico.nome}: ${c.servico.resumo}. Me chame no WhatsApp para conversarmos 15 minutos sobre o seu caso.`);
-  return linhas.join('\n');
+  return rel;
+}
+
+// Versão em texto (planilha e base do e-mail).
+export function relatorioTexto(rel) {
+  const l = [rel.titulo, rel.resumo, '', '## O que suas respostas mostram', rel.diagnostico];
+  if (rel.perda) l.push('', '## ' + rel.perda.titulo, ...rel.perda.cards.map(x => `- ${x.rotulo}: ${x.valor}`), rel.perda.nota);
+  l.push('', '## Quanto sua empresa deixa de ganhar', ...rel.ganho);
+  l.push('', '## Seu plano em 3 passos', ...rel.passos.map((p, i) => `${i + 1}. ${p.titulo}: ${p.texto}`));
+  l.push('', rel.fechamento);
+  return l.join('\n').replace(/\*\*/g, '');
 }
